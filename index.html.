@@ -1,0 +1,615 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090e25">
+<title>00:00 · Para Ashley ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* { box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+ margin:0;
+ font-family:'Quicksand',sans-serif;
+ background:linear-gradient(180deg,#080d22,#111936,#222345,#302744);
+ color:#f9eafa;
+ overflow-x:hidden;
+ text-align:center;
+}
+
+#sky {
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ pointer-events:none;
+ z-index:0;
+}
+
+section,footer {
+ position:relative;
+ z-index:1;
+}
+
+section {
+ min-height:100vh;
+ padding:55px 20px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+}
+
+h1,h2 {
+ font-family:'Playfair Display',serif;
+}
+
+h1 {
+ font-size:clamp(38px,9vw,65px);
+ margin:15px 0;
+}
+
+h2 { font-size:34px; }
+
+p {
+ line-height:1.9;
+ font-size:15px;
+}
+
+button {
+ font-family:inherit;
+ border:1px solid #f5c8e8;
+ padding:15px 26px;
+ border-radius:30px;
+ background:linear-gradient(135deg,#c77cae,#9e659d);
+ color:white;
+ font-weight:700;
+ font-size:15px;
+ cursor:pointer;
+ box-shadow:0 5px 25px #e5a6dc44;
+ transition:.3s;
+}
+
+button:hover { transform:scale(1.06); }
+
+.hero {
+ min-height:100svh;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 65%,#7772a02b,transparent 55%),
+ linear-gradient(180deg,#080d22aa,#171b3c88);
+}
+
+.hero h1 {
+ color:#fff0fc;
+ text-shadow:0 0 25px #e7b4ff88,0 0 55px #c9a5ff55;
+}
+
+.eyebrow {
+ letter-spacing:4px;
+ font-size:11px;
+ font-weight:700;
+ color:#e7c6ef;
+}
+
+.clock {
+ font-family:'Playfair Display',serif;
+ font-size:clamp(75px,20vw,125px);
+ letter-spacing:5px;
+ color:#fff;
+ text-shadow:
+ 0 0 12px #ffffff,
+ 0 0 35px #c6b4ff,
+ 0 0 70px #a28aff;
+ margin:15px 0;
+ animation:glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+ to { text-shadow:0 0 20px white,0 0 55px #d6b7ff,0 0 95px #a28aff; }
+}
+
+.moon {
+ font-size:55px;
+ filter:drop-shadow(0 0 18px #fff0c9);
+ animation:float 4s ease-in-out infinite;
+}
+
+.subtitle {
+ max-width:460px;
+ color:#e3d8f1;
+}
+
+.card {
+ background:#fff8fcf0;
+ border:1px solid #ffffff;
+ border-radius:25px;
+ padding:27px;
+ max-width:650px;
+ width:100%;
+ box-shadow:0 10px 35px #00000030;
+ margin:15px auto;
+ color:#873d60;
+}
+
+.letter { text-align:left; }
+
+.letter p { margin-bottom:18px; }
+
+.hidden { display:none !important; }
+
+.stars {
+ font-size:25px;
+ letter-spacing:8px;
+ margin:20px;
+ color:white;
+}
+
+.wishes {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ max-width:550px;
+ width:100%;
+}
+
+.wish {
+ min-height:95px;
+ border-radius:18px;
+ background:#fff9fc;
+ border:1px solid #f6c2d7;
+ color:#c45e8b;
+ padding:12px 5px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ font-weight:700;
+ font-size:12px;
+}
+
+.wish span { font-size:25px; }
+
+.wish.revealed {
+ background:#f7bfd5;
+ color:#78334f;
+}
+
+.flower {
+ font-size:65px;
+ animation:float 3s ease-in-out infinite;
+}
+
+.final-ring {
+ font-size:85px;
+ animation:heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+ 50% { transform:scale(1.15); }
+}
+
+@keyframes float {
+ 50% { transform:translateY(-12px) rotate(5deg); }
+}
+
+.particle {
+ position:fixed;
+ top:-30px;
+ pointer-events:none;
+ z-index:10;
+ animation:fall linear forwards;
+}
+
+@keyframes fall {
+ to {
+  transform:translateY(110vh) rotate(360deg);
+  opacity:0;
+ }
+}
+
+footer {
+ padding:30px;
+ font-size:12px;
+ color:#e6c7e9;
+}
+
+@media(max-width:420px) {
+ .wishes { grid-template-columns:repeat(2,1fr); }
+ .card { padding:20px; }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="sky"></canvas>
+
+<section class="hero">
+ <div class="eyebrow">UNA NOCHE · UN NUEVO COMIENZO</div>
+
+ <div class="moon">🌙</div>
+
+ <div class="clock">00:00</div>
+
+ <h1>¡Feliz 2027,<br>mi Ashley!</h1>
+
+ <p class="subtitle">
+ Mientras comienza un nuevo año, quiero que recuerdes
+ que hay alguien muy lejos de ti que está agradecido
+ de tenerte en su vida.
+ </p>
+
+ <div class="stars">✦　⋆　♡　⋆　✦</div>
+
+ <p style="font-family:'Playfair Display';font-style:italic;font-size:19px">
+ Mi primer deseo del año eres tú...
+ </p>
+
+ <button onclick="openSurprise()">
+ Tengo algo preparado para ti 💌
+ </button>
+
+ <p style="font-size:12px;color:#d5c9ec">
+ Una sorpresa hecha especialmente para ti.
+ </p>
+</section>
+
+<section id="letterSection" class="hidden">
+ <div class="eyebrow">UNA CARTA PARA TI</div>
+ <h2>Antes de comenzar el 2027...</h2>
+
+ <div class="card letter">
+ <p>Mi niña hermosa, Ashley. ❤️</p>
+
+ <p>
+ No quería dejar que comenzara un nuevo año sin dedicarte
+ unas palabras y agradecerte por absolutamente todo lo que
+ has hecho por mí. Quizás no encuentre las palabras perfectas
+ para expresar todo lo que siento, pero quiero intentarlo,
+ porque te mereces saber lo importante que eres para mí.
+ </p>
+
+ <p>
+ Primero quiero darte las gracias por llegar a mi vida,
+ por permitirme conocerte, por darme tu amor y por elegirme
+ como tu novio. Gracias por cada día que has compartido
+ conmigo, por cada conversación, cada mensaje, cada llamada,
+ cada palabra bonita y cada pequeño detalle que has tenido conmigo.
+ </p>
+
+ <p>
+ Gracias por tratarme tan bonito, por hacerme sentir querido,
+ por preocuparte por mí, por preguntarme cómo estoy,
+ por escucharme y por darme tu tiempo incluso cuando
+ tienes tus propias cosas que hacer. Gracias por tu paciencia,
+ por comprenderme, por tus esfuerzos y por todas esas veces
+ en las que intentas hacerme sonreír sin siquiera darte cuenta.
+ </p>
+
+ <p>
+ Quiero agradecerte incluso por las cosas más pequeñas.
+ Por esos buenos días que me alegran al despertar,
+ por tus buenas noches, por tus ocurrencias, por tus bromitas,
+ por tus palabras inesperadas, por contarme cómo estuvo
+ tu día y por dejarme formar parte de esos pequeños momentos
+ de tu vida.
+ </p>
+
+ <p>
+ Puede que para ti algunas de esas cosas sean normales,
+ pero para mí significan muchísimo. No quiero que pienses
+ que paso por alto tus detalles, porque de verdad valoro
+ hasta el más pequeño. Cada muestra de cariño tuya
+ tiene un lugar especial en mi corazón.
+ </p>
+
+ <p>
+ Gracias por dejarme conocer esa parte tan bonita de ti,
+ por compartir conmigo tus alegrías, tus pensamientos,
+ tus sueños y también esos días en los que no todo sale
+ como esperabas. No tienes que ser perfecta conmigo,
+ mi amor. Quiero que sepas que también valoro tu humanidad,
+ tus días buenos y tus días difíciles.
+ </p>
+
+ <p>
+ Gracias por ser mi novia, por darme la oportunidad
+ de amarte y por permitirme demostrarte lo mucho que
+ significas para mí. Quiero seguir aprendiendo a quererte
+ de la manera en que mereces, seguir cuidando lo que
+ estamos construyendo y demostrarte con hechos que mi amor
+ por ti no se queda solamente en palabras bonitas.
+ </p>
+
+ <p>
+ Sé que estamos lejos y que hay momentos en los que
+ seguramente quisiéramos tenernos más cerca. Pero quiero
+ que este nuevo año nos encuentre con más ilusiones,
+ más motivos para sonreír y más sueños que podamos
+ cumplir juntos.
+ </p>
+
+ <p>
+ No sé exactamente qué nos espera durante el 2027,
+ pero sí sé que deseo compartir muchos momentos contigo.
+ Quiero seguir celebrando tus logros, acompañarte cuando
+ necesites apoyo, reír contigo por cualquier tontería
+ y crear recuerdos que algún día podamos mirar y decir:
+ qué bonito fue vivir todo eso.
+ </p>
+
+ <p>
+ Y si algún día las cosas se ponen difíciles, espero
+ que nunca olvidemos que una relación se construye
+ entre dos personas, con amor, comunicación, respeto,
+ paciencia y ganas de seguir eligiéndose.
+ </p>
+
+ <p>
+ Mi amor, gracias por este año, por cada segundo,
+ por cada sonrisa y por cada pedacito de cariño que
+ me has regalado. Gracias por existir y por formar
+ parte de mi historia.
+ </p>
+
+ <p>
+ Ojalá llegue el día en que no tengamos que felicitarnos
+ mediante una pantalla, en que pueda desearte un feliz año
+ mirándote a los ojos y en que podamos comenzar un nuevo
+ año estando cerquita.
+ </p>
+
+ <p>
+ Si pudiera pedir algo para este nuevo año, pediría
+ que la vida nos regale la oportunidad de seguir creciendo
+ juntos y acercarnos cada vez más a nuestros sueños.
+ </p>
+
+ <p>
+ Te amo muchísimo, Ashley. Y quiero que nunca dudes
+ de lo agradecido que estoy por tenerte.
+ </p>
+
+ <p>
+ Con todo mi amor,<br>
+ tu novio. ❤️
+ </p>
+ </div>
+
+ <button onclick="showWishes()">
+ Descubrir nuestros 12 deseos ✨
+ </button>
+</section>
+
+<section id="wishesSection" class="hidden">
+ <div class="eyebrow">12 ESTRELLAS PARA NOSOTROS</div>
+ <h2>Mis deseos para el 2027</h2>
+ <p>Toca cada estrellita para descubrir un deseo.</p>
+
+ <div class="wishes" id="wishes"></div>
+
+ <p id="wishCounter">0 de 12 deseos descubiertos ⭐</p>
+
+ <button id="nextButton" class="hidden" onclick="showFinal()">
+ Tengo una última sorpresa para ti 💗
+ </button>
+</section>
+
+<section id="finalSection" class="hidden">
+ <div class="flower">💐</div>
+ <div class="final-ring">💍</div>
+ <h1>Mi deseo eres tú</h1>
+
+ <div class="card">
+  <h2>Para mi Ashley ❤️</h2>
+
+  <p>
+   No necesito que el año sea perfecto.
+   Solo deseo que esté lleno de oportunidades
+   para amarte, conocerte más y construir recuerdos contigo.
+  </p>
+
+  <p>
+   Y aunque hoy nos separen kilómetros,
+   espero que algún día podamos recibir el año nuevo
+   en el mismo lugar, abrazando nuestros sueños
+   y celebrando todo lo que hemos conseguido.
+  </p>
+
+  <h2 style="color:#d66e9b">
+   Feliz 2027, mi futura compañera de aventuras. 🎀
+  </h2>
+
+  <p>
+   Gracias por ser tú. Gracias por tanto.
+   Te amo muchísimo.
+  </p>
+ </div>
+
+ <div class="stars">🌷 💗 🌷 💗 🌷</div>
+
+ <p style="font-family:'Playfair Display';font-size:23px">
+  Siempre elegiría volver a conocerte.
+ </p>
+
+ <p>Con amor, tu novio. ❤️</p>
+</section>
+
+<footer>
+ Hecho con mucho amor para Ashley · 2027 🎀
+</footer>
+
+<script>
+
+// CIELO ESTRELLADO ANIMADO
+
+const canvas = document.getElementById("sky");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+let shootingStars = [];
+
+function resizeSky() {
+ canvas.width = window.innerWidth * devicePixelRatio;
+ canvas.height = window.innerHeight * devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+
+ stars = [];
+
+ for(let i=0;i<210;i++) {
+  stars.push({
+   x:Math.random()*window.innerWidth,
+   y:Math.random()*window.innerHeight,
+   radius:Math.random()*1.5+.3,
+   alpha:Math.random()*.7+.2,
+   speed:Math.random()*.025+.008
+  });
+ }
+}
+
+function drawSky() {
+ const w=window.innerWidth;
+ const h=window.innerHeight;
+
+ ctx.clearRect(0,0,w,h);
+
+ stars.forEach(s=>{
+  s.alpha += s.speed;
+
+  if(s.alpha>1 || s.alpha<.15) s.speed *= -1;
+
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.radius,0,Math.PI*2);
+  ctx.fillStyle=`rgba(255,245,255,${s.alpha})`;
+  ctx.shadowBlur=s.radius*5;
+  ctx.shadowColor="#d8c5ff";
+  ctx.fill();
+ });
+
+ ctx.shadowBlur=0;
+
+ shootingStars.forEach((s,index)=>{
+  s.x+=s.vx;
+  s.y+=s.vy;
+  s.life--;
+
+  ctx.beginPath();
+  ctx.moveTo(s.x,s.y);
+  ctx.lineTo(s.x-s.vx*9,s.y-s.vy*9);
+  ctx.strokeStyle=`rgba(255,255,255,${s.life/35})`;
+  ctx.lineWidth=1.5;
+  ctx.stroke();
+
+  if(s.life<=0) shootingStars.splice(index,1);
+ });
+
+ if(Math.random()<.008) {
+  shootingStars.push({
+   x:Math.random()*w,
+   y:Math.random()*h*.5,
+   vx:4,
+   vy:2,
+   life:35
+  });
+ }
+
+ requestAnimationFrame(drawSky);
+}
+
+window.addEventListener("resize",resizeSky);
+resizeSky();
+drawSky();
+
+
+// NAVEGACIÓN
+
+function openSurprise() {
+ document.getElementById("letterSection").classList.remove("hidden");
+ document.getElementById("letterSection").scrollIntoView({behavior:"smooth"});
+ celebration();
+}
+
+function showWishes() {
+ document.getElementById("wishesSection").classList.remove("hidden");
+ document.getElementById("wishesSection").scrollIntoView({behavior:"smooth"});
+ celebration();
+}
+
+const wishes = [
+ ["💗","Mucho amor"],
+ ["🌷","Más recuerdos"],
+ ["✨","Cumplir sueños"],
+ ["🫂","Menos distancia"],
+ ["🌙","Noches bonitas"],
+ ["☀️","Días felices"],
+ ["💌","Más cartitas"],
+ ["🧸","Más ternura"],
+ ["🤝","Más confianza"],
+ ["🎀","Más sorpresas"],
+ ["💍","Un futuro juntos"],
+ ["❤️","Seguir eligiéndonos"]
+];
+
+let discovered=0;
+
+const container=document.getElementById("wishes");
+
+wishes.forEach((wish,index)=>{
+ const button=document.createElement("button");
+ button.className="wish";
+ button.innerHTML=`<span>⭐</span>Deseo ${index+1}`;
+
+ button.onclick=()=>{
+  if(button.classList.contains("revealed")) return;
+
+  button.classList.add("revealed");
+  button.innerHTML=`<span>${wish[0]}</span>${wish[1]}`;
+  discovered++;
+
+  document.getElementById("wishCounter").textContent=
+  `${discovered} de 12 deseos descubiertos ⭐`;
+
+  if(discovered===12) {
+   document.getElementById("nextButton").classList.remove("hidden");
+   celebration();
+  }
+ };
+
+ container.appendChild(button);
+});
+
+function showFinal() {
+ document.getElementById("finalSection").classList.remove("hidden");
+ document.getElementById("finalSection").scrollIntoView({behavior:"smooth"});
+ celebration();
+}
+
+function celebration() {
+ const symbols=["💗","✨","🌸","💕","⭐","🎀"];
+
+ for(let i=0;i<28;i++) {
+  const particle=document.createElement("div");
+  particle.className="particle";
+  particle.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+  particle.style.left=Math.random()*100+"vw";
+  particle.style.animationDuration=(3+Math.random()*4)+"s";
+  particle.style.fontSize=(15+Math.random()*18)+"px";
+
+  document.body.appendChild(particle);
+  setTimeout(()=>particle.remove(),7000);
+ }
+}
+
+</script>
+</body>
+</html>
